@@ -11,6 +11,20 @@ import stylesString from "./styles.css?inline";
 const styleSheet = new CSSStyleSheet();
 styleSheet.replaceSync(stylesString);
 
+// Registering this property makes its computed value a concrete color. Unregistered custom properties are never
+// evaluated, so any application's `light-dark()` definition would be sent to other clients as-is and resolved
+// against _their_ color scheme. This can't be an `@property` rule in css, as those are ignored in shadow roots.
+try {
+  CSS.registerProperty({
+    name: "--cursor-background-color",
+    syntax: "<color>",
+    inherits: true,
+    initialValue: "transparent",
+  });
+} catch {
+  // Already registered
+}
+
 type CursorState = {
   position: Vector<2>;
   visibility: HintedString<"hidden" | "shown" | "exiting">;
