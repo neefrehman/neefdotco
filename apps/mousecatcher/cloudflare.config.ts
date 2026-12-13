@@ -3,7 +3,7 @@ import { bindings, defineConfig, exports } from "cf/config";
 export default defineConfig({
   worker: {
     name: "mousecatcher",
-    compatibilityDate: "2024-02-26",
+    compatibilityDate: "2024-04-03",
     domains: ["mousecatcher.neef.co"],
     entrypoint: "src/index.ts",
     exports: {

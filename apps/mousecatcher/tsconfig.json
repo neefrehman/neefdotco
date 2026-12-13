@@ -1,6 +1,7 @@
 {
   "extends": "@total-typescript/tsconfig/bundler/no-dom/app",
   "compilerOptions": {
-    "types": ["node", "@cloudflare/workers-types"]
-  }
+    "types": ["node"]
+  },
+  "include": ["src", "cloudflare.config.ts", "vite.config.ts", ".cloudflare/types"]
 }
