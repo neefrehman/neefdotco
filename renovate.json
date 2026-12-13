@@ -28,14 +28,6 @@
       "matchUpdateTypes": ["patch"],
       "automerge": true,
       "automergeType": "pr"
-    },
-    {
-      "matchPackageNames": ["@biomejs/biome"],
-      "postUpgradeTasks": {
-        "commands": ["pnpm exec turbo run check:fix"],
-        "fileFilters": ["**/*"],
-        "executionMode": "update"
-      }
     }
   ]
 }
