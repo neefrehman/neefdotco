@@ -1,5 +1,18 @@
 @import "tailwindcss/preflight.css" layer(base);
 
+/* Resolve randomized palette tokens at :root so they are computed once */
+@property --base-hue {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 180deg;
+}
+
+@property --base-chroma {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.1;
+}
+
 @layer base {
   @font-face {
     font-family: "Fleuron";
@@ -11,9 +24,8 @@
   :root {
     color-scheme: light dark;
 
-    /* Colors are set in `Layout.astro` */
-    --base-hue: unset;
-    --base-chroma: unset;
+    --base-hue: random(property-scoped, 0deg, 360deg);
+    --base-chroma: random(property-scoped, 0.02, 0.25);
 
     --primary-color-light: oklch(85% var(--base-chroma) var(--base-hue));
     --primary-color-mid: oklch(46% var(--base-chroma) var(--base-hue));

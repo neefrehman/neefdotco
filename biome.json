@@ -9,7 +9,12 @@
   },
   "linter": {
     "enabled": true,
-    "rules": { "complexity": { "noForEach": "off" } }
+    "rules": {
+      "complexity": { "noForEach": "off" },
+      "correctness": {
+        "noUnknownFunction": { "level": "error", "options": { "ignore": ["random"] } }
+      }
+    }
   },
   "html": {
     "experimentalFullSupportEnabled": true,
