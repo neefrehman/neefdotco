@@ -1,0 +1,25 @@
+{
+  "$schema": "../../node_modules/turbo/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["$TURBO_EXTENDS$", "process-photos"],
+      "env": ["$TURBO_EXTENDS$", "PUBLIC_SOCKET_URL"]
+    },
+    "deploy": {
+      "dependsOn": ["$TURBO_EXTENDS$", "build"],
+      "env": ["$TURBO_EXTENDS$", "PUBLIC_SOCKET_URL"]
+    },
+    "process-photos": {
+      "inputs": [
+        "scripts/process-photos.ts",
+        "src/data/quantized-photo-colors.json",
+        "src/photos/_raw/**"
+      ],
+      "outputs": ["src/photos/large/**", "src/data/quantized-photo-colors.json"]
+    },
+    "dev": {
+      "dependsOn": ["$TURBO_EXTENDS$", "process-photos"]
+    }
+  }
+}

@@ -1,22 +1,36 @@
 {
   "$schema": "./node_modules/turbo/schema.json",
-  "ui": "tui",
   "globalDependencies": ["biome.json", ".prettierrc.json"],
   "tasks": {
     "build": {
-      "outputs": ["dist/**"]
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**", ".cloudflare/output/**"]
+    },
+    "preview": {
+      "dependsOn": ["build"],
+      "persistent": true,
+      "cache": false
+    },
+    "deploy": {
+      "cache": false
     },
     "dev": {
       "persistent": true,
       "cache": false
     },
-    "check": {
-      "outputs": []
+    "check": {},
+    "check:fix": {
+      "cache": false
+    },
+    "//#check": {
+      "inputs": ["$TURBO_DEFAULT$", "!apps/**", "!packages/**"]
+    },
+    "//#check:fix": {
+      "cache": false
     },
     "typecheck": {
       "dependsOn": ["^typecheck"],
-      "cache": false,
-      "outputs": []
+      "outputs": [".cloudflare/types/index.d.ts"]
     }
   }
 }

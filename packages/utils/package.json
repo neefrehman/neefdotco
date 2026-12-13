@@ -4,6 +4,7 @@
   "version": "0.0.1",
   "scripts": {
     "check": "biome check .",
+    "check:fix": "biome check . --write",
     "typecheck": "tsc --noEmit"
   },
   "exports": {

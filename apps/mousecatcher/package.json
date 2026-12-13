@@ -6,6 +6,7 @@
     "dev": "portless mousecatcher.neef cf dev",
     "deploy": "cf deploy",
     "check": "biome check .",
+    "check:fix": "biome check . --write",
     "typecheck": "cf workers types && tsc --noEmit"
   },
   "dependencies": {

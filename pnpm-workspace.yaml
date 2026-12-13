@@ -8,3 +8,7 @@ allowBuilds:
   workerd: false
 patchedDependencies:
   "@types/d3-delaunay@6.0.4": "patches/@types__d3-delaunay@6.0.4.patch"
+dedupePeers: true
+autoDedupe: true
+minimumReleaseAgeExcludePrune: true
+verifyDepsBeforeRun: install
