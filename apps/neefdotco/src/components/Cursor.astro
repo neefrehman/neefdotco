@@ -17,13 +17,16 @@
 </style>
 
 <script>
-  import "../../plugins/media-only-script.mjs" with { media: "(pointer: fine)" };
+  import { PUBLIC_SOCKET_URL } from "astro:env/client";
+
   import { Cursor } from "@repo/mouse";
   import { type CursorState, parseServerEvent, serializeClientEvent } from "@repo/mouse/presence";
   import { getDistance } from "@repo/utils/math/getDistance";
   import { lerpVector } from "@repo/utils/math/lerp";
   import { mapToRange } from "@repo/utils/math/mapToRange";
   import { tryCatch } from "@repo/utils/tryCatch";
+
+  import "../../plugins/media-only-script.mjs" with { media: "(pointer: fine)" };
 
   customElements.define("custom-cursor", Cursor);
 
@@ -79,7 +82,7 @@
 
   const connectToPresenceSocket = () => {
     const page = window.location.pathname.replace("/", "") || "index";
-    const socket = new WebSocket(`${import.meta.env.PUBLIC_SOCKET_URL}/parties/main/${page}`);
+    const socket = new WebSocket(`${PUBLIC_SOCKET_URL}/parties/main/${page}`);
 
     const presenceContainer = document.querySelector(".cursor-presence-container");
 

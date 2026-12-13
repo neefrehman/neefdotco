@@ -23,16 +23,21 @@
         "organizeImports": {
           "level": "on",
           "options": {
+            "sortBareImports": true,
             "groups": [
               ":URL:",
               ":BLANK_LINE:",
               ":NODE:",
               ":BLANK_LINE:",
-              ["astro:*"],
+              ["cloudflare:*", "astro:*", "astro:*/**"],
               ":BLANK_LINE:",
               [":PACKAGE:", "!@repo/**"],
               ":BLANK_LINE:",
               "@repo/**",
+              ":BLANK_LINE:",
+              ":PATH:",
+              ":BLANK_LINE:",
+              ":STYLE:",
               ":BLANK_LINE:"
             ]
           }

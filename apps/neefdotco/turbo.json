@@ -19,7 +19,8 @@
       "outputs": ["src/photos/large/**", "src/data/quantized-photo-colors.json"]
     },
     "dev": {
-      "dependsOn": ["$TURBO_EXTENDS$", "process-photos"]
+      "dependsOn": ["$TURBO_EXTENDS$", "process-photos"],
+      "env": ["$TURBO_EXTENDS$", "PUBLIC_SOCKET_URL"]
     }
   }
 }

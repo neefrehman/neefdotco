@@ -19,7 +19,6 @@ export default defineConfig({
       PUBLIC_SOCKET_URL: envField.string({
         context: "client",
         access: "public",
-        default: "wss://mousecatcher.neef.co",
       }),
     },
   },
