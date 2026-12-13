@@ -3,27 +3,29 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "dev": "portless neef astro dev",
-    "build": "astro build",
+    "dev": "portless neef cf dev",
+    "build": "cf build",
     "preview": "astro preview",
+    "deploy": "cf deploy",
     "process-photos": "node scripts/process-photos.js",
     "check": "biome check .",
-    "typecheck": "astro check"
+    "typecheck": "cf workers types && astro check"
   },
   "dependencies": {
-    "@astrojs/netlify": "8.2.10",
+    "@astrojs/cloudflare": "15.0.0",
     "@playform/compress": "0.2.5",
     "@repo/mouse": "workspace:*",
     "@repo/utils": "workspace:*",
-    "astro": "7.4.0",
+    "astro": "7.5.1",
     "atcq": "1.0.6",
     "sharp": "0.35.5",
     "tailwindcss": "4.3.3"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.10",
+    "@astrojs/check": "0.9.12",
     "@total-typescript/tsconfig": "1.0.4",
     "@types/node": "26.6.5",
+    "cf": "1.1.0",
     "typescript": "6.0.3"
   }
 }
