@@ -6,9 +6,10 @@
     "dev": "portless neef cf dev",
     "build": "cf build",
     "preview": "astro preview",
-    "deploy": "cf deploy",
-    "process-photos": "node scripts/process-photos.js",
+    "deploy": "cf deploy --prebuilt",
+    "process-photos": "node --experimental-strip-types scripts/process-photos.ts",
     "check": "biome check .",
+    "check:fix": "biome check . --write",
     "typecheck": "cf workers types && astro check"
   },
   "dependencies": {

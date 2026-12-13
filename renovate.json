@@ -1,0 +1,33 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "schedule:monthly", "helpers:pinGitHubActionDigests"],
+  "configMigration": true,
+  "enabledManagers": ["npm", "mise", "github-actions"],
+  "semanticCommits": "enabled",
+  "commitMessageSuffix": "({{updateType}})",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "commitMessagePrefix": "[{{manager}}]",
+    "branchTopic": "lock-file-maintenance-{{manager}}"
+  },
+  "reviewers": ["neefrehman"],
+  "minimumReleaseAge": "1 day",
+  "internalChecksFilter": "strict",
+  "prCreation": "immediate",
+  "timezone": "Europe/London",
+  "dependencyDashboard": {
+    "enabled": true,
+    "osvVulnerabilitySummary": "all"
+  },
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "enabled": true
+  },
+  "packageRules": [
+    {
+      "matchUpdateTypes": ["patch"],
+      "automerge": true,
+      "automergeType": "pr"
+    }
+  ]
+}

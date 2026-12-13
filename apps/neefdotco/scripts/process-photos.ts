@@ -1,8 +1,30 @@
 import * as fs from "node:fs/promises";
+import { createRequire } from "node:module";
 import path from "node:path";
 
-import ATCQ from "atcq";
 import sharp from "sharp";
+
+type AtcqOptions = {
+  maxColors: number;
+  disconnects: boolean;
+  maxIterations: number;
+};
+
+type WeightedColor = {
+  color: number[];
+  weight: number;
+};
+
+type AtcqInstance = {
+  addData(data: Uint8Array): void;
+  quantizeAsync(): Promise<void>;
+  getWeightedPalette(count?: number): WeightedColor[];
+};
+
+type AtcqFactory = (options: AtcqOptions) => AtcqInstance;
+
+const require = createRequire(import.meta.url);
+const ATCQ = require("atcq") as AtcqFactory;
 
 const appDirectory = path.join(import.meta.dirname, "..");
 const rawPhotosDirectory = path.join(appDirectory, "src/photos/_raw");
@@ -11,7 +33,9 @@ const cacheJsonFile = path.join(appDirectory, "src/data/quantized-photo-colors.j
 
 const JPEG_EXTENSION = /\.jpe?g$/i;
 
-const processedPhotos = JSON.parse(await fs.readFile(cacheJsonFile, "utf-8"));
+const processedPhotos: Record<string, string> = JSON.parse(
+  await fs.readFile(cacheJsonFile, "utf-8"),
+);
 
 const writeCache = async () => {
   const sortedCache = Object.fromEntries(
@@ -20,8 +44,8 @@ const writeCache = async () => {
   await fs.writeFile(cacheJsonFile, `${JSON.stringify(sortedCache, null, 4)}\n`);
 };
 
-// Raw photos are named `.jpg` from here on, renaming any `.jpeg` or `.JPG` files on disk
-const rawPhotos = [];
+// Raw photos are named `.jpg` from here on, renaming any `.jpeg` or `.JPG` files on disk.
+const rawPhotos: string[] = [];
 for (const name of await fs.readdir(rawPhotosDirectory)) {
   if (!JPEG_EXTENSION.test(name)) {
     continue;
@@ -41,8 +65,8 @@ const rawPhotoSet = new Set(rawPhotos);
 const photosToDelete = Object.keys(processedPhotos).filter((name) => !rawPhotoSet.has(name));
 const photosToProcess = rawPhotos.filter((name) => !(name in processedPhotos));
 
-const extractColor = async (name) => {
-  // Colour extraction doesn't need much detail, so we use a small version of the photo
+const extractColor = async (name: string): Promise<string> => {
+  // Colour extraction doesn't need much detail, so use a small version of the photo.
   const { data: pixels } = await sharp(path.join(rawPhotosDirectory, name))
     .resize({ width: 100 })
     .ensureAlpha()
@@ -53,16 +77,21 @@ const extractColor = async (name) => {
   atcq.addData(pixels);
   await atcq.quantizeAsync();
 
-  const { color } = atcq.getWeightedPalette(1)[0];
-  return `#${color.map((channel) => Math.round(channel).toString(16).padStart(2, "0")).join("")}`;
+  const [weightedColor] = atcq.getWeightedPalette(1);
+  if (!weightedColor) {
+    throw new Error(`ATCQ returned no color for ${name}`);
+  }
+  return `#${weightedColor.color
+    .map((channel) => Math.round(channel).toString(16).padStart(2, "0"))
+    .join("")}`;
 };
 
-// So that the photos aren't too big to check into the repo, or for Astro to process
-const resizePhoto = (name) =>
+// Keep photos small enough to check into the repo and for Astro to process.
+const resizePhoto = (name: string) =>
   sharp(path.join(rawPhotosDirectory, name))
-    .rotate() // apply the EXIF orientation, so that the width we resize to is the displayed width
+    .rotate() // Apply EXIF orientation so width is the displayed width.
     .resize({ width: 1920 })
-    .toFile(path.join(largePhotosDirectory, name)); // metadata (e.g. location) is dropped by default
+    .toFile(path.join(largePhotosDirectory, name)); // Metadata is dropped by default.
 
 if (photosToDelete.length === 0 && photosToProcess.length === 0) {
   console.log("🙌🏾 no new photos to process 🙌🏾");
@@ -90,6 +119,6 @@ try {
   }
   console.log("✨ 🖼  done with photo processing 🖼  ✨", "\n");
 } finally {
-  // Keep the progress made so far if a photo fails, so that we don't redo the photos before it
+  // Keep progress if a photo fails, so earlier photos don't need to be redone.
   await writeCache();
 }
