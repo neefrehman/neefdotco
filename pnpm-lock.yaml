@@ -243,10 +243,10 @@ importers:
     dependencies:
       '@astrojs/cloudflare':
         specifier: 15.0.0
-        version: 15.0.0(@types/node@26.6.5)(astro@7.5.1)(terser@5.51.4)(workerd@1.20261208.1)(yaml@2.9.1)
+        version: 15.0.0(@types/node@26.6.12)(astro@7.5.1)(terser@5.51.4)(workerd@1.20261208.1)(yaml@2.9.1)
       '@playform/compress':
         specifier: 0.2.6
-        version: 0.2.6(@types/node@26.6.5)(yaml@2.9.1)
+        version: 0.2.6(@types/node@26.6.12)(yaml@2.9.1)
       '@repo/mouse':
         specifier: workspace:*
         version: link:../../packages/mouse
@@ -255,13 +255,13 @@ importers:
         version: link:../../packages/utils
       astro:
         specifier: 7.5.1
-        version: 7.5.1(@types/node@26.6.5)(terser@5.51.4)(yaml@2.9.1)
+        version: 7.5.1(@types/node@26.6.12)(terser@5.51.4)(yaml@2.9.1)
       atcq:
         specifier: 1.0.6
         version: 1.0.6
       sharp:
         specifier: 0.35.5
-        version: 0.35.5(@types/node@26.6.5)
+        version: 0.35.5(@types/node@26.6.12)
       tailwindcss:
         specifier: 4.3.3
         version: 4.3.3
@@ -273,11 +273,11 @@ importers:
         specifier: 1.0.4
         version: 1.0.4
       '@types/node':
-        specifier: 26.6.5
-        version: 26.6.5
+        specifier: 26.6.12
+        version: 26.6.12
       cf:
         specifier: 1.1.0
-        version: 1.1.0(@types/node@26.6.5)
+        version: 1.1.0(@types/node@26.6.12)
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -295,8 +295,8 @@ importers:
         specifier: 1.0.4
         version: 1.0.4
       '@types/node':
-        specifier: 26.6.5
-        version: 26.6.5
+        specifier: 26.6.12
+        version: 26.6.12
       typescript:
         specifier: 7.0.2
         version: 7.0.2
@@ -307,8 +307,8 @@ importers:
         specifier: 1.0.4
         version: 1.0.4
       '@types/node':
-        specifier: 26.6.5
-        version: 26.6.5
+        specifier: 26.6.12
+        version: 26.6.12
       typescript:
         specifier: 7.0.2
         version: 7.0.2
@@ -1280,9 +1280,6 @@ packages:
 
   '@types/node@26.6.12':
     resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
-
-  '@types/node@26.6.5':
-    resolution: {integrity: sha512-uMzsv9stDdofIZBx4UGh4Z9ZgXnGC9seRDscilBcTHAeOFk67MZg/k9bWVfO+bk4qZmG+l52hRnLwUiH2LnJTg==}
 
   '@types/unist@3.0.3':
     resolution: {integrity: sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==}
@@ -2719,15 +2716,15 @@ snapshots:
       - prettier
       - prettier-plugin-astro
 
-  '@astrojs/cloudflare@15.0.0(@types/node@26.6.5)(astro@7.5.1)(terser@5.51.4)(workerd@1.20261208.1)(yaml@2.9.1)':
+  '@astrojs/cloudflare@15.0.0(@types/node@26.6.12)(astro@7.5.1)(terser@5.51.4)(workerd@1.20261208.1)(yaml@2.9.1)':
     dependencies:
       '@astrojs/internal-helpers': 0.14.0
       '@astrojs/underscore-redirects': 1.0.5
-      '@cloudflare/vite-plugin': 2.0.3(@types/node@26.6.5)(vite@8.4.2)(workerd@1.20261208.1)
-      astro: 7.5.1(@types/node@26.6.5)(terser@5.51.4)(yaml@2.9.1)
+      '@cloudflare/vite-plugin': 2.0.3(@types/node@26.6.12)(vite@8.4.2)(workerd@1.20261208.1)
+      astro: 7.5.1(@types/node@26.6.12)(terser@5.51.4)(yaml@2.9.1)
       piccolore: 0.1.3
       prismjs: 1.30.0
-      vite: 8.4.2(@types/node@26.6.5)(terser@5.51.4)(yaml@2.9.1)
+      vite: 8.4.2(@types/node@26.6.12)(terser@5.51.4)(yaml@2.9.1)
     transitivePeerDependencies:
       - '@types/node'
       - '@vitejs/devtools'
@@ -2870,7 +2867,7 @@ snapshots:
       magic-string: 1.4.5
       rolldown: 1.4.0
       smol-toml: 1.9.1
-      vite: 8.4.2(@types/node@26.6.5)(terser@5.51.4)(yaml@2.9.1)
+      vite: 8.4.2(@types/node@26.6.12)(terser@5.51.4)(yaml@2.9.1)
       zod: 4.6.7
     transitivePeerDependencies:
       - '@typescript-eslint/types'
@@ -2999,16 +2996,6 @@ snapshots:
       - kerberos
       - utf-8-validate
 
-  '@cloudflare/runtime-types@1.0.3(@types/node@26.6.5)':
-    dependencies:
-      miniflare: 5.20261208.1(@types/node@26.6.5)
-      workerd: 1.20261208.1
-    transitivePeerDependencies:
-      - '@types/node'
-      - bufferutil
-      - kerberos
-      - utf-8-validate
-
   '@cloudflare/unenv-preset@2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261208.1)':
     dependencies:
       unenv: 2.0.0-rc.24
@@ -3024,23 +3011,6 @@ snapshots:
       miniflare: 5.20261208.1(@types/node@26.6.12)
       unenv: 2.0.0-rc.24
       vite: 8.4.2(@types/node@26.6.12)(terser@5.51.4)(yaml@2.9.1)
-      ws: 8.23.1
-    transitivePeerDependencies:
-      - '@types/node'
-      - bufferutil
-      - kerberos
-      - utf-8-validate
-      - workerd
-
-  '@cloudflare/vite-plugin@2.0.3(@types/node@26.6.5)(vite@8.4.2)(workerd@1.20261208.1)':
-    dependencies:
-      '@cloudflare/build-output-utils': 1.0.2
-      '@cloudflare/config': 1.1.1
-      '@cloudflare/runtime-types': 1.0.3(@types/node@26.6.5)
-      '@cloudflare/unenv-preset': 2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261208.1)
-      miniflare: 5.20261208.1(@types/node@26.6.5)
-      unenv: 2.0.0-rc.24
-      vite: 8.4.2(@types/node@26.6.5)(terser@5.51.4)(yaml@2.9.1)
       ws: 8.23.1
     transitivePeerDependencies:
       - '@types/node'
@@ -3397,12 +3367,12 @@ snapshots:
 
   '@oxc-project/types@0.161.0': {}
 
-  '@playform/compress@0.2.6(@types/node@26.6.5)(yaml@2.9.1)':
+  '@playform/compress@0.2.6(@types/node@26.6.12)(yaml@2.9.1)':
     dependencies:
       '@playform/pipe': 0.1.7
       '@types/csso': 5.0.5
       '@types/html-minifier-terser': 7.0.2
-      astro: 7.5.1(@types/node@26.6.5)(terser@5.51.4)(yaml@2.9.1)
+      astro: 7.5.1(@types/node@26.6.12)(terser@5.51.4)(yaml@2.9.1)
       commander: 15.1.0
       csso: 5.0.5
       deepmerge-ts: 8.0.2
@@ -3410,7 +3380,7 @@ snapshots:
       html-minifier-terser: 7.2.0
       kleur: 4.1.5
       lightningcss: 1.33.0
-      sharp: 0.35.6(@types/node@26.6.5)
+      sharp: 0.35.6(@types/node@26.6.12)
       svgo: 4.1.0
       terser: 5.51.4
     transitivePeerDependencies:
@@ -3621,10 +3591,6 @@ snapshots:
     dependencies:
       undici-types: 8.9.0
 
-  '@types/node@26.6.5':
-    dependencies:
-      undici-types: 8.9.0
-
   '@types/unist@3.0.3': {}
 
   '@types/ws@8.5.10':
@@ -3782,7 +3748,7 @@ snapshots:
 
   aria-query@5.3.2: {}
 
-  astro@7.5.1(@types/node@26.6.5)(terser@5.51.4)(yaml@2.9.1):
+  astro@7.5.1(@types/node@26.6.12)(terser@5.51.4)(yaml@2.9.1):
     dependencies:
       '@astrojs/compiler-rs': 0.6.0
       '@astrojs/internal-helpers': 0.14.0
@@ -3832,12 +3798,12 @@ snapshots:
       unifont: 1.0.3
       unstorage: 1.17.6
       verkit: 0.5.0
-      vite: 8.4.2(@types/node@26.6.5)(terser@5.51.4)(yaml@2.9.1)
+      vite: 8.4.2(@types/node@26.6.12)(terser@5.51.4)(yaml@2.9.1)
       vitefu: 1.1.4(vite@8.4.2)
       xxhash-wasm: 1.1.0
       zod: 4.6.7
     optionalDependencies:
-      sharp: 0.35.5(@types/node@26.6.5)
+      sharp: 0.35.5(@types/node@26.6.12)
     transitivePeerDependencies:
       - '@azure/app-configuration'
       - '@azure/cosmos'
@@ -3903,18 +3869,6 @@ snapshots:
       '@cloudflare/config': 1.1.1
       '@cloudflare/runtime-types': 1.0.3(@types/node@26.6.12)
       miniflare: 5.20261208.1(@types/node@26.6.12)
-    transitivePeerDependencies:
-      - '@types/node'
-      - bufferutil
-      - kerberos
-      - utf-8-validate
-
-  cf@1.1.0(@types/node@26.6.5):
-    dependencies:
-      '@cloudflare/build-output-utils': 1.0.2
-      '@cloudflare/config': 1.1.1
-      '@cloudflare/runtime-types': 1.0.3(@types/node@26.6.5)
-      miniflare: 5.20261208.1(@types/node@26.6.5)
     transitivePeerDependencies:
       - '@types/node'
       - bufferutil
@@ -4362,22 +4316,6 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  miniflare@5.20261208.1(@types/node@26.6.5):
-    dependencies:
-      '@cloudflare/workers-types': 5.20261208.1
-      '@cspotcode/source-map-support': 0.8.1
-      '@types/ws': 8.5.10
-      sharp: 0.35.5(@types/node@26.6.5)
-      undici: 8.13.1
-      workerd: 1.20261208.1
-      ws: 8.23.1
-      youch: 4.1.0-beta.10
-      zod: 4.6.6
-    transitivePeerDependencies:
-      - '@types/node'
-      - bufferutil
-      - utf-8-validate
-
   mri@1.2.0: {}
 
   mrmime@2.0.1: {}
@@ -4597,40 +4535,7 @@ snapshots:
       '@img/sharp-win32-x64': 0.35.5
       '@types/node': 26.6.12
 
-  sharp@0.35.5(@types/node@26.6.5):
-    dependencies:
-      '@img/colour': 1.1.0
-      detect-libc: 2.1.2
-      semver: 7.8.6
-    optionalDependencies:
-      '@img/sharp-darwin-arm64': 0.35.5
-      '@img/sharp-darwin-x64': 0.35.5
-      '@img/sharp-freebsd-wasm32': 0.35.5
-      '@img/sharp-libvips-darwin-arm64': 1.3.4
-      '@img/sharp-libvips-darwin-x64': 1.3.4
-      '@img/sharp-libvips-linux-arm': 1.3.4
-      '@img/sharp-libvips-linux-arm64': 1.3.4
-      '@img/sharp-libvips-linux-ppc64': 1.3.4
-      '@img/sharp-libvips-linux-riscv64': 1.3.4
-      '@img/sharp-libvips-linux-s390x': 1.3.4
-      '@img/sharp-libvips-linux-x64': 1.3.4
-      '@img/sharp-libvips-linuxmusl-arm64': 1.3.4
-      '@img/sharp-libvips-linuxmusl-x64': 1.3.4
-      '@img/sharp-linux-arm': 0.35.5
-      '@img/sharp-linux-arm64': 0.35.5
-      '@img/sharp-linux-ppc64': 0.35.5
-      '@img/sharp-linux-riscv64': 0.35.5
-      '@img/sharp-linux-s390x': 0.35.5
-      '@img/sharp-linux-x64': 0.35.5
-      '@img/sharp-linuxmusl-arm64': 0.35.5
-      '@img/sharp-linuxmusl-x64': 0.35.5
-      '@img/sharp-webcontainers-wasm32': 0.35.5
-      '@img/sharp-win32-arm64': 0.35.5
-      '@img/sharp-win32-ia32': 0.35.5
-      '@img/sharp-win32-x64': 0.35.5
-      '@types/node': 26.6.5
-
-  sharp@0.35.6(@types/node@26.6.5):
+  sharp@0.35.6(@types/node@26.6.12):
     dependencies:
       '@img/colour': 1.1.0
       detect-libc: 2.1.2
@@ -4661,7 +4566,7 @@ snapshots:
       '@img/sharp-win32-arm64': 0.35.6
       '@img/sharp-win32-ia32': 0.35.6
       '@img/sharp-win32-x64': 0.35.6
-      '@types/node': 26.6.5
+      '@types/node': 26.6.12
 
   shiki@4.6.1:
     dependencies:
@@ -4886,23 +4791,9 @@ snapshots:
       terser: 5.51.4
       yaml: 2.9.1
 
-  vite@8.4.2(@types/node@26.6.5)(terser@5.51.4)(yaml@2.9.1):
-    dependencies:
-      lightningcss: 1.33.0
-      picomatch: 4.0.7
-      postcss: 8.5.35
-      rolldown: 1.4.0
-      tinyglobby: 0.2.17
-    optionalDependencies:
-      '@types/node': 26.6.5
-      fsevents: 2.3.3
-      napi-windows-process-start-time: 0.1.0
-      terser: 5.51.4
-      yaml: 2.9.1
-
   vitefu@1.1.4(vite@8.4.2):
     optionalDependencies:
-      vite: 8.4.2(@types/node@26.6.5)(terser@5.51.4)(yaml@2.9.1)
+      vite: 8.4.2(@types/node@26.6.12)(terser@5.51.4)(yaml@2.9.1)
 
   volar-service-css@0.0.71(@volar/language-service@2.4.33):
     dependencies:
