@@ -268,7 +268,7 @@ importers:
     devDependencies:
       '@astrojs/check':
         specifier: 0.9.12
-        version: 0.9.12(prettier@3.9.10)(typescript@6.0.3)
+        version: 0.9.12(prettier@3.9.10)(typescript@7.0.2)
       '@total-typescript/tsconfig':
         specifier: 1.0.4
         version: 1.0.4
@@ -279,8 +279,8 @@ importers:
         specifier: 1.1.0
         version: 1.1.0(@types/node@26.6.5)
       typescript:
-        specifier: 6.0.3
-        version: 6.0.3
+        specifier: 7.0.2
+        version: 7.0.2
 
   packages/mouse:
     dependencies:
@@ -2418,11 +2418,6 @@ packages:
   typescript-auto-import-cache@0.3.6:
     resolution: {integrity: sha512-RpuHXrknHdVdK7wv/8ug3Fr0WNsNi5l5aB8MYYuXhq2UH5lnEB1htJ1smhtD5VeCsGr2p8mUDtd83LCQDFVgjQ==}
 
-  typescript@6.0.3:
-    resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
-    engines: {node: '>=14.17'}
-    hasBin: true
-
   typescript@7.0.2:
     resolution: {integrity: sha512-8FYau96o3NKOhbjKi/qNvG/W5jhzxkbdm5sj9AbZ/5T5sWqn3hJgLfGx27sRKZWTvyzCP8dLRBTf5tBTSRVUNA==}
     engines: {node: '>=16.20.0'}
@@ -2788,12 +2783,12 @@ snapshots:
       '@emnapi/runtime': 2.0.0-beta.3
       '@napi-rs/wasm-runtime': 1.2.7(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)
 
-  '@astrojs/check@0.9.12(prettier@3.9.10)(typescript@6.0.3)':
+  '@astrojs/check@0.9.12(prettier@3.9.10)(typescript@7.0.2)':
     dependencies:
-      '@astrojs/language-server': 2.17.4(prettier@3.9.10)(typescript@6.0.3)
+      '@astrojs/language-server': 2.17.4(prettier@3.9.10)(typescript@7.0.2)
       chokidar: 5.0.0
       kleur: 4.1.5
-      typescript: 6.0.3
+      typescript: 7.0.2
       yargs: 18.2.0
     transitivePeerDependencies:
       - prettier
@@ -2891,22 +2886,22 @@ snapshots:
       unified: 11.0.5
       yaml: 2.9.1
 
-  '@astrojs/language-server@2.17.4(prettier@3.9.10)(typescript@6.0.3)':
+  '@astrojs/language-server@2.17.4(prettier@3.9.10)(typescript@7.0.2)':
     dependencies:
       '@astrojs/astro2tsx': 0.1.6
       '@astrojs/yaml2ts': 0.2.4
-      '@volar/kit': 2.4.33(typescript@6.0.3)
+      '@volar/kit': 2.4.33(typescript@7.0.2)
       '@volar/language-core': 2.4.33
-      '@volar/language-server': 2.4.33(typescript@6.0.3)
-      '@volar/language-service': 2.4.33(typescript@6.0.3)
+      '@volar/language-server': 2.4.33(typescript@7.0.2)
+      '@volar/language-service': 2.4.33(typescript@7.0.2)
       muggle-string: 1.0.6
       tinyglobby: 0.2.17
       volar-service-css: 0.0.71(@volar/language-service@2.4.33)
       volar-service-emmet: 0.0.71(@volar/language-service@2.4.33)
       volar-service-html: 0.0.71(@volar/language-service@2.4.33)
       volar-service-prettier: 0.0.71(@volar/language-service@2.4.33)(prettier@3.9.10)
-      volar-service-typescript: 0.0.71(@volar/language-service@2.4.33)(typescript@6.0.3)
-      volar-service-typescript-twoslash-queries: 0.0.71(@volar/language-service@2.4.33)(typescript@6.0.3)
+      volar-service-typescript: 0.0.71(@volar/language-service@2.4.33)(typescript@7.0.2)
+      volar-service-typescript-twoslash-queries: 0.0.71(@volar/language-service@2.4.33)(typescript@7.0.2)
       volar-service-yaml: 0.0.71(@volar/language-service@2.4.33)
       vscode-html-languageservice: 5.6.2
       vscode-uri: 3.2.0
@@ -3808,12 +3803,12 @@ snapshots:
 
   '@ungap/structured-clone@1.4.0': {}
 
-  '@volar/kit@2.4.33(typescript@6.0.3)':
+  '@volar/kit@2.4.33(typescript@7.0.2)':
     dependencies:
-      '@volar/language-service': 2.4.33(typescript@6.0.3)
-      '@volar/typescript': 2.4.33(typescript@6.0.3)
+      '@volar/language-service': 2.4.33(typescript@7.0.2)
+      '@volar/typescript': 2.4.33(typescript@7.0.2)
       typesafe-path: 0.2.2
-      typescript: 6.0.3
+      typescript: 7.0.2
       vscode-languageserver-textdocument: 1.0.15
       vscode-uri: 3.2.0
 
@@ -3821,11 +3816,11 @@ snapshots:
     dependencies:
       '@volar/source-map': 2.4.33
 
-  '@volar/language-server@2.4.33(typescript@6.0.3)':
+  '@volar/language-server@2.4.33(typescript@7.0.2)':
     dependencies:
       '@volar/language-core': 2.4.33
-      '@volar/language-service': 2.4.33(typescript@6.0.3)
-      '@volar/typescript': 2.4.33(typescript@6.0.3)
+      '@volar/language-service': 2.4.33(typescript@7.0.2)
+      '@volar/typescript': 2.4.33(typescript@7.0.2)
       path-browserify: 1.0.1
       request-light: 0.7.0
       vscode-languageserver: 9.0.1
@@ -3833,27 +3828,27 @@ snapshots:
       vscode-languageserver-textdocument: 1.0.15
       vscode-uri: 3.2.0
     optionalDependencies:
-      typescript: 6.0.3
+      typescript: 7.0.2
 
-  '@volar/language-service@2.4.33(typescript@6.0.3)':
+  '@volar/language-service@2.4.33(typescript@7.0.2)':
     dependencies:
       '@volar/language-core': 2.4.33
       vscode-languageserver-protocol: 3.18.4
       vscode-languageserver-textdocument: 1.0.15
       vscode-uri: 3.2.0
     optionalDependencies:
-      typescript: 6.0.3
+      typescript: 7.0.2
 
   '@volar/source-map@2.4.33': {}
 
-  '@volar/typescript@2.4.33(typescript@6.0.3)':
+  '@volar/typescript@2.4.33(typescript@7.0.2)':
     dependencies:
       '@volar/language-core': 2.4.33
-      '@volar/language-service': 2.4.33(typescript@6.0.3)
+      '@volar/language-service': 2.4.33(typescript@7.0.2)
       path-browserify: 1.0.1
       vscode-uri: 3.2.0
     optionalDependencies:
-      typescript: 6.0.3
+      typescript: 7.0.2
 
   '@vscode/emmet-helper@2.11.0':
     dependencies:
@@ -4921,8 +4916,6 @@ snapshots:
     dependencies:
       semver: 7.8.5
 
-  typescript@6.0.3: {}
-
   typescript@7.0.2:
     optionalDependencies:
       '@typescript/typescript-aix-ppc64': 7.0.2
@@ -5065,7 +5058,7 @@ snapshots:
       vscode-languageserver-textdocument: 1.0.15
       vscode-uri: 3.2.0
     optionalDependencies:
-      '@volar/language-service': 2.4.33(typescript@6.0.3)
+      '@volar/language-service': 2.4.33(typescript@7.0.2)
 
   volar-service-emmet@0.0.71(@volar/language-service@2.4.33):
     dependencies:
@@ -5074,7 +5067,7 @@ snapshots:
       '@vscode/emmet-helper': 2.11.0
       vscode-uri: 3.2.0
     optionalDependencies:
-      '@volar/language-service': 2.4.33(typescript@6.0.3)
+      '@volar/language-service': 2.4.33(typescript@7.0.2)
 
   volar-service-html@0.0.71(@volar/language-service@2.4.33):
     dependencies:
@@ -5082,23 +5075,23 @@ snapshots:
       vscode-languageserver-textdocument: 1.0.15
       vscode-uri: 3.2.0
     optionalDependencies:
-      '@volar/language-service': 2.4.33(typescript@6.0.3)
+      '@volar/language-service': 2.4.33(typescript@7.0.2)
 
   volar-service-prettier@0.0.71(@volar/language-service@2.4.33)(prettier@3.9.10):
     dependencies:
       vscode-uri: 3.2.0
     optionalDependencies:
-      '@volar/language-service': 2.4.33(typescript@6.0.3)
+      '@volar/language-service': 2.4.33(typescript@7.0.2)
       prettier: 3.9.10
 
-  volar-service-typescript-twoslash-queries@0.0.71(@volar/language-service@2.4.33)(typescript@6.0.3):
+  volar-service-typescript-twoslash-queries@0.0.71(@volar/language-service@2.4.33)(typescript@7.0.2):
     dependencies:
       vscode-uri: 3.2.0
     optionalDependencies:
-      '@volar/language-service': 2.4.33(typescript@6.0.3)
-      typescript: 6.0.3
+      '@volar/language-service': 2.4.33(typescript@7.0.2)
+      typescript: 7.0.2
 
-  volar-service-typescript@0.0.71(@volar/language-service@2.4.33)(typescript@6.0.3):
+  volar-service-typescript@0.0.71(@volar/language-service@2.4.33)(typescript@7.0.2):
     dependencies:
       path-browserify: 1.0.1
       semver: 7.8.5
@@ -5107,15 +5100,15 @@ snapshots:
       vscode-nls: 5.2.0
       vscode-uri: 3.2.0
     optionalDependencies:
-      '@volar/language-service': 2.4.33(typescript@6.0.3)
-      typescript: 6.0.3
+      '@volar/language-service': 2.4.33(typescript@7.0.2)
+      typescript: 7.0.2
 
   volar-service-yaml@0.0.71(@volar/language-service@2.4.33):
     dependencies:
       vscode-uri: 3.2.0
       yaml-language-server: 1.23.0
     optionalDependencies:
-      '@volar/language-service': 2.4.33(typescript@6.0.3)
+      '@volar/language-service': 2.4.33(typescript@7.0.2)
 
   vscode-css-languageservice@6.3.10:
     dependencies:

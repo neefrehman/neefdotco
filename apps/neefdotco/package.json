@@ -27,6 +27,6 @@
     "@total-typescript/tsconfig": "1.0.4",
     "@types/node": "26.6.5",
     "cf": "1.1.0",
-    "typescript": "6.0.3"
+    "typescript": "7.0.2"
   }
 }
