@@ -19,24 +19,14 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: jdx/mise-action@v5.6.0
-      - name: Locate pnpm store
-        id: pnpm-store
-        run: echo "path=$(pnpm store path)" >> "$GITHUB_OUTPUT"
-      - name: Cache pnpm store
-        uses: actions/cache@v6.1.0
+      - uses: pnpm/setup@v3
         with:
-          path: ${{ steps.pnpm-store.outputs.path }}
-          key: pnpm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: |
-            pnpm-${{ runner.os }}-${{ runner.arch }}-
+          cache: true
       - name: Restore Turborepo cache
         uses: actions/cache@v6.1.0
         with:
           path: .turbo/cache
           key: turbo-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}
           restore-keys: turbo-${{ runner.os }}-${{ runner.arch }}-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
       - name: Check and typecheck
         run: pnpm exec turbo run check typecheck
