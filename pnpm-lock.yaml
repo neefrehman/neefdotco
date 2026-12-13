@@ -260,8 +260,8 @@ importers:
         specifier: 1.0.6
         version: 1.0.6
       sharp:
-        specifier: 0.35.5
-        version: 0.35.5(@types/node@26.6.12)
+        specifier: 0.35.6
+        version: 0.35.6(@types/node@26.6.12)
       tailwindcss:
         specifier: 4.3.5
         version: 4.3.5
@@ -3803,7 +3803,7 @@ snapshots:
       xxhash-wasm: 1.1.0
       zod: 4.6.7
     optionalDependencies:
-      sharp: 0.35.5(@types/node@26.6.12)
+      sharp: 0.35.6(@types/node@26.6.12)
     transitivePeerDependencies:
       - '@azure/app-configuration'
       - '@azure/cosmos'
