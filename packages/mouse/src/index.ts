@@ -261,7 +261,12 @@ export class Cursor extends HTMLElement {
         clearCursor();
         return;
       }
-      if (document.activeElement?.tagName !== "BODY" || e.key.length !== 1) {
+      if (
+        document.activeElement?.tagName !== "BODY" ||
+        e.key.length !== 1 ||
+        e.metaKey ||
+        e.ctrlKey
+      ) {
         return;
       }
       if (this.textContent === e.key) {
