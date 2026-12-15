@@ -82,6 +82,15 @@
 
   let activeSocket: WebSocket | undefined;
   let reconnectTimeout: ReturnType<typeof setTimeout> | undefined;
+  let cursorAttractionFrame: number | undefined;
+  let activeCursorEventAbortController: AbortController | undefined;
+
+  const stopCursorTracking = () => {
+    activeCursorEventAbortController?.abort();
+    activeCursorEventAbortController = undefined;
+    if (cursorAttractionFrame !== undefined) cancelAnimationFrame(cursorAttractionFrame);
+    cursorAttractionFrame = undefined;
+  };
 
   const connectToPresenceSocket = () => {
     const presenceContainer = document.querySelector(".cursor-presence-container");
@@ -93,8 +102,8 @@
     const socket = new WebSocket(`${PUBLIC_SOCKET_URL}/parties/main/${page}`);
     activeSocket = socket;
 
-    /** Ignore late events from replaced sockets; only the active connection may update cursor state. */ 
-    const withCurrentSocket = <A extends unknown[]>(
+    // Ignore late events from replaced sockets.
+    const forCurrentSocket = <A extends unknown[]>(
       callback: (...args: A) => void,
     ) => (...args: A) => {
       if (activeSocket === socket) callback(...args);
@@ -125,7 +134,6 @@
     const NEIGHBOR_PULL_THRESHOLD = 70;
     const NEIGHBOR_MIN_DISTANCE = 15;
     let currentNeighbors: string[] = [];
-    let cursorAttractionFrame: number;
 
     const requestCursorAttractionFrame = () => {
       let targetCursorSpeed: CursorState["speed"] = "regular";
@@ -145,7 +153,7 @@
       cursorAttractionFrame = requestAnimationFrame(requestCursorAttractionFrame);
     };
 
-    socket.addEventListener("message", withCurrentSocket((event: MessageEvent) => {
+    socket.addEventListener("message", forCurrentSocket((event: MessageEvent) => {
       const [_, data] = tryCatch(() => parseServerEvent(event.data));
       switch (data?.type) {
         case "JOIN":
@@ -166,10 +174,11 @@
       }
     }));
 
-    socket.addEventListener("open", withCurrentSocket(() => {
+    socket.addEventListener("open", forCurrentSocket(() => {
       clearTimeout(reconnectTimeout);
       reconnectTimeout = undefined;
       const eventAbortController = new AbortController();
+      activeCursorEventAbortController = eventAbortController;
 
       const sendUpdate = (cursorState: CursorState) => {
         socket.send(
@@ -203,10 +212,9 @@
 
       requestCursorAttractionFrame();
 
-      const closeWithReconnectAttempts = withCurrentSocket(() => {
+      const closeWithReconnectAttempts = forCurrentSocket(() => {
         activeSocket = undefined;
-        eventAbortController.abort();
-        cancelAnimationFrame(cursorAttractionFrame);
+        stopCursorTracking();
         presenceContainer.querySelectorAll("custom-cursor").forEach((el) => {
           removeCursor(el.id);
         });
@@ -220,6 +228,22 @@
       socket.addEventListener("error", closeWithReconnectAttempts, { once: true });
     }));
   };
+
+  window.addEventListener("pagehide", () => {
+    clearTimeout(reconnectTimeout);
+    reconnectTimeout = undefined;
+    stopCursorTracking();
+    activeSocket?.close();
+    activeSocket = undefined;
+  });
+
+  window.addEventListener("pageshow", (event) => {
+    if (!event.persisted) {
+      return;
+    }
+    connectToPresenceSocket();
+    cursor.visibility = "shown";
+  });
 
   connectToPresenceSocket();
 </script>
