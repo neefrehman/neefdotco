@@ -24,8 +24,11 @@
 <script>
   const darkModeToggle = document.getElementById("dark-mode-toggle");
   const root = document.documentElement;
-  const baseHue = root.style.getPropertyValue("--base-hue");
-  const baseChroma = root.style.getPropertyValue("--base-chroma");
+  // `--base-hue` and `--base-chroma` are resolved from CSS `random()` in `globals.css`. They're registered
+  // with `@property`, so their computed values are concrete numbers we can bake into the favicon.
+  const rootStyles = getComputedStyle(root);
+  const baseHue = rootStyles.getPropertyValue("--base-hue");
+  const baseChroma = rootStyles.getPropertyValue("--base-chroma");
   const favicon = document.querySelector<HTMLLinkElement>("link[rel=icon][type='image/svg+xml']");
 
   const onThemeChange = (theme?: string) => {
