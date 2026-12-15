@@ -164,10 +164,12 @@ const spacerElementList = [...Array(Math.ceil(photos.length * 0.4))];
         imageElement.fetchPriority = "high";
       }
 
-      imageElement.addEventListener("load", () => {
-        loadedPhotoCount++; // delay the transition so they don't all load at the same time (for cached images)
+      const reveal = () => {
+        loadedPhotoCount++ // delay the transition so they don't all load at the same time (for cached images)
         setTimeout(() => photo.classList.add("loaded"), 200 + loadedPhotoCount * 30);
-      });
+      }
+
+      imageElement.complete ? reveal() : imageElement.addEventListener("load", reveal);
 
       photo.addEventListener("click", () => {
         photo.classList.toggle("zoom");

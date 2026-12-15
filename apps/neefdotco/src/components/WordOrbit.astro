@@ -95,6 +95,10 @@ const rings = shuffleAndBalanceRings(words);
       }
     }
 
+    &[data-entry-instant] > div {
+      --transition-delay: 0ms;
+    }
+
     /* After layering by JS */
     &[data-layer] {
       --hide-half: hide-half; /* Hide half of each system */
@@ -172,6 +176,7 @@ const rings = shuffleAndBalanceRings(words);
   if (!system) {
     throw new Error("WordOrbit requires a .system element");
   }
+  const systems = [system]
 
   const words = system.querySelectorAll("li");
   const arrangement = shuffleAndBalanceRings([...words].map((li) => li.textContent ?? "")).flat();
@@ -187,12 +192,38 @@ const rings = shuffleAndBalanceRings(words);
     rearLayer.removeAttribute("data-gravity-well");
     system.dataset.layer = "front";
     system.before(rearLayer);
-    rearLayer.style.display = "block";
+    systems.push(rearLayer);
   }
 
-  system.style.display = "block";
-
   const rings = document.querySelectorAll<HTMLElement>(".system > div");
+  // Reveal both layers together so @starting-style begins at the same time.
+  const showSystems = () =>
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        systems.forEach((system) => {
+          system.style.display = "block";
+        });
+      }),
+    );
+
+  showSystems();
+
+  // Re-enter rendering so @starting-style runs after an animated exit into BFCache.
+  let shouldAnimateEntryOnRestore = false;
+  window.addEventListener("pagehide", (event) => {
+    shouldAnimateEntryOnRestore = event.persisted && document.body.dataset.exiting === "true";
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (!event.persisted || !shouldAnimateEntryOnRestore) {
+      return;
+    }
+    shouldAnimateEntryOnRestore = false;
+    systems.forEach((system) => {
+      system.dataset.entryInstant = "true";
+      system.style.display = "none";
+    });
+    showSystems();
+  });
 
   // only pull cursor once rings have ~completed their transitions
   setTimeout(() => (system.dataset.gravityWell = "active"), 400 + system.children.length * 300);
