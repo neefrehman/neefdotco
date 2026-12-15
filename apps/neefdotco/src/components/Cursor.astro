@@ -80,15 +80,25 @@
     onMove: gravityWell ? handleCursorMoveWithGravityWell : cursor.move,
   });
 
+  let activeSocket: WebSocket | undefined;
+  let reconnectTimeout: ReturnType<typeof setTimeout> | undefined;
+
   const connectToPresenceSocket = () => {
-    const page = window.location.pathname.replace("/", "") || "index";
-    const socket = new WebSocket(`${PUBLIC_SOCKET_URL}/parties/main/${page}`);
-
     const presenceContainer = document.querySelector(".cursor-presence-container");
-
-    if (!presenceContainer) {
+    if (!presenceContainer || (activeSocket && activeSocket.readyState < WebSocket.CLOSING)) {
       return;
     }
+
+    const page = window.location.pathname.replace("/", "") || "index";
+    const socket = new WebSocket(`${PUBLIC_SOCKET_URL}/parties/main/${page}`);
+    activeSocket = socket;
+
+    /** Ignore late events from replaced sockets; only the active connection may update cursor state. */ 
+    const withCurrentSocket = <A extends unknown[]>(
+      callback: (...args: A) => void,
+    ) => (...args: A) => {
+      if (activeSocket === socket) callback(...args);
+    };
 
     const getCursor = (id: string) => document.getElementById(id) as Cursor | null;
 
@@ -135,7 +145,7 @@
       cursorAttractionFrame = requestAnimationFrame(requestCursorAttractionFrame);
     };
 
-    socket.addEventListener("message", (event) => {
+    socket.addEventListener("message", withCurrentSocket((event: MessageEvent) => {
       const [_, data] = tryCatch(() => parseServerEvent(event.data));
       switch (data?.type) {
         case "JOIN":
@@ -154,12 +164,12 @@
           break;
         }
       }
-    });
+    }));
 
-    let connectRetryInterval: ReturnType<typeof setInterval>;
-    socket.addEventListener("open", () => {
+    socket.addEventListener("open", withCurrentSocket(() => {
+      clearTimeout(reconnectTimeout);
+      reconnectTimeout = undefined;
       const eventAbortController = new AbortController();
-      clearInterval(connectRetryInterval);
 
       const sendUpdate = (cursorState: CursorState) => {
         socket.send(
@@ -193,19 +203,22 @@
 
       requestCursorAttractionFrame();
 
-      const closeWithReconnectAttempts = () => {
+      const closeWithReconnectAttempts = withCurrentSocket(() => {
+        activeSocket = undefined;
         eventAbortController.abort();
         cancelAnimationFrame(cursorAttractionFrame);
         presenceContainer.querySelectorAll("custom-cursor").forEach((el) => {
           removeCursor(el.id);
         });
-        connectRetryInterval = setInterval(connectToPresenceSocket, 1000);
-        setTimeout(() => clearInterval(connectRetryInterval), 5000);
-      };
+        reconnectTimeout = setTimeout(() => {
+          reconnectTimeout = undefined;
+          connectToPresenceSocket();
+        }, 1000);
+      });
 
       socket.addEventListener("close", closeWithReconnectAttempts, { once: true });
       socket.addEventListener("error", closeWithReconnectAttempts, { once: true });
-    });
+    }));
   };
 
   connectToPresenceSocket();

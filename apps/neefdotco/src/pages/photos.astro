@@ -55,7 +55,8 @@ const spacerElementList = [...Array(Math.ceil(photos.length * 0.4))];
     column-gap: clamp(50px, 12vw, 120px);
 
     :is(picture, .spacer) {
-      order: random(0, 1000000);
+      --random-order: random(0, 10000);
+      order: var(--random-order);
       --offset-x: random(-40px, 40px, 10px);
       --offset-y: random(-40px, 40px, 10px);
       --width: clamp(280px + var(--offset-y), 280px + var(--offset-y) + 2.5vw, 370px + var(--offset-y));
@@ -132,7 +133,7 @@ const spacerElementList = [...Array(Math.ceil(photos.length * 0.4))];
   }
 
   :global(body[data-exiting="true"]) .photo-container picture {
-    --exit-delay: calc(min(sibling-index(), 12) * 60ms);
+    --exit-delay: calc(var(--random-order) * 0.072ms);
     translate: var(--hidden-translate);
     transition: var(--hidden-transition) var(--exit-delay);
 
