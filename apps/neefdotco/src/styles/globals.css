@@ -33,7 +33,7 @@
 
     --text-color: light-dark(var(--primary-color-dark), var(--primary-color-light));
     --background-color: light-dark(var(--primary-color-light), var(--primary-color-dark));
-    --opposite-mode-background: light-dark(var(--primary-color-dark), var(--primary-color-light));
+    --opposite-mode-background: var(--text-color);
 
     --mixed-text-background: color-mix(in oklab, var(--text-color) 16.67%, var(--background-color));
 
@@ -56,7 +56,6 @@
   html,
   body {
     height: 100%; /* Give scrollbar to all pages to avoid jump */
-    isolation: isolate;
   }
 
   body {
@@ -87,15 +86,6 @@
   a {
     cursor: pointer;
     text-decoration: underline; /* preflight resets this, and sets the colour to inherit (including visited) */
-  }
-
-  i {
-    font-style: italic;
-  }
-
-  img {
-    object-fit: cover;
-    height: 100%;
   }
 
   @media (pointer: fine) {

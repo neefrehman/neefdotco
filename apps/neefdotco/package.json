@@ -10,7 +10,7 @@
     "process-photos": "node --experimental-strip-types scripts/process-photos.ts",
     "check": "biome check .",
     "check:fix": "biome check . --write",
-    "typecheck": "cf workers types && astro check"
+    "typecheck": "astro check"
   },
   "dependencies": {
     "@astrojs/cloudflare": "15.0.0",

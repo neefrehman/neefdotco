@@ -25,18 +25,18 @@ export const shuffleAndBalanceRings = (words: readonly string[]) => {
     shuffle([true, true, true, false, false]),
   ).flat();
 
+  // Neighbours (wrapping round) should add up to similar lengths: this is smallest when the sums are most even
+  const cost = (order: readonly string[]) =>
+    order.reduce(
+      (sum, { length }, i) => sum + (length + (order[(i + 1) % order.length]?.length ?? 0)) ** 2,
+      0,
+    );
+
   return [
     rest.filter((_, i) => isOuter[i]),
     rest.filter((_, i) => !isOuter[i]),
     innerFirst.slice(0, inner),
   ].map((ring) => {
-    // Neighbours (wrapping round) should add up to similar lengths: this is smallest when the sums are most even
-    const cost = (order: string[]) =>
-      order.reduce(
-        (sum, { length }, i) => sum + (length + (order[(i + 1) % order.length]?.length ?? 0)) ** 2,
-        0,
-      );
-
     // Start from a random order, then try reversing random stretches of it, keeping any that don't make things worse
     return Array.from({ length: 5000 }).reduce<string[]>((order) => {
       const from = Math.floor(Math.random() * ring.length);

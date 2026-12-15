@@ -47,7 +47,7 @@ import Layout from "layouts/Layout.astro";
       to achieve the same layout with details/summary elements (or similar), but I can't see
       how without having to jump through a different set of hoops (yet!)
     -->
-    <div id="more-info-hidden-region" aria-hidden="true">
+    <div id="more-info-hidden-region" hidden>
       <section id="previously">
         <h2>Previously</h2>
         <ol>
@@ -141,7 +141,7 @@ import Layout from "layouts/Layout.astro";
       </section>
     </div>
 
-    <WordOrbit words={SKILLS.slice()} aria-label="skills" />
+    <WordOrbit words={SKILLS} aria-label="skills" />
   </div>
 </Layout>
 
@@ -156,16 +156,12 @@ import Layout from "layouts/Layout.astro";
 
   #info {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--columns, 1), minmax(0, 1fr));
     gap: 2rem;
     margin-block: 3rem;
 
-    > * {
-      grid-column: span 12;
-
-      [data-more-info-show][aria-current="true"] {
-        text-decoration: none;
-      }
+    [data-more-info-show][aria-current="true"] {
+      text-decoration: none;
     }
 
     .links {
@@ -193,42 +189,34 @@ import Layout from "layouts/Layout.astro";
 
     @media (width >= 48rem) {
       margin-top: max(5em, 80px);
-
-      > * {
-        grid-column: span 6;
-      }
+      --columns: 2;
     }
 
     @media (width >= 1440px) {
-      > * {
-        grid-column: span 4;
-      }
+      --columns: 3;
     }
-  }
-
-  #more-info-hidden-region {
-    display: none;
   }
 </style>
 
 <script>
-  const moreInfoLiveRegion = document.querySelector("#more-info-live-region");
-  const moreInfoHiddenRegion = document.querySelector("#more-info-hidden-region");
+  const moreInfoLiveRegion = document.getElementById("more-info-live-region");
+  const moreInfoHiddenRegion = document.getElementById("more-info-hidden-region");
+  if (!moreInfoLiveRegion || !moreInfoHiddenRegion) throw new Error("Expected the more info regions")
   const moreInfoButtons = document.querySelectorAll<HTMLButtonElement>("[data-more-info-show]");
 
   moreInfoButtons.forEach((button) => {
     // We move elements around instead of copying them, so that their event listeners can come along for the ride
     button.addEventListener("click", () => {
-      const associatedElement = document.querySelector(`#${button.dataset.moreInfoShow}`);
+      const associatedElement = document.getElementById(button.dataset.moreInfoShow ?? "");
 
       if (!associatedElement) {
         return;
       }
 
       const isOpening = button.ariaCurrent !== "true";
-      moreInfoHiddenRegion?.append(...(moreInfoLiveRegion?.children ?? []));
+      moreInfoHiddenRegion.append(...moreInfoLiveRegion.children);
       if (isOpening) {
-        moreInfoLiveRegion?.replaceChildren(associatedElement);
+        moreInfoLiveRegion.append(associatedElement);
       }
 
       moreInfoButtons.forEach((other) => {

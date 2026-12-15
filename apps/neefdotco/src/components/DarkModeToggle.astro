@@ -31,31 +31,33 @@
   const baseChroma = rootStyles.getPropertyValue("--base-chroma");
   const favicon = document.querySelector<HTMLLinkElement>("link[rel=icon][type='image/svg+xml']");
 
-  const onThemeChange = (theme?: string) => {
-    if (favicon) {
-      favicon.href = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect fill='${encodeURIComponent(
-        `oklch(${theme === "dark" ? 18 : 85}% ${baseChroma} ${baseHue})`, // favicons and other elements in the head can't inherit css custom properties
-      )}' x='0' y='0' width='32' height='32'%3E%3C/rect%3E%3C/svg%3E`;
-    }
+  const updateFavicon = (theme?: string) => {
+    const fill = `oklch(${theme === "dark" ? 18 : 85}% ${baseChroma} ${baseHue})`; // favicons and other elements in the head can't inherit css custom properties
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg'><rect fill='${fill}' width='32' height='32'/></svg>`;
+    if (favicon) favicon.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
   };
 
-  onThemeChange(root.dataset.theme);
+  const setTheme = (theme: "light" | "dark") => {
+    root.dataset.theme = theme;
+    updateFavicon(theme);
+  };
+
+  updateFavicon(root.dataset.theme);
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
     if (localStorage.getItem("theme") === null) {
-      root.dataset.theme = e.matches ? "dark" : "light";
-      onThemeChange(e.matches ? "dark" : "light");
+      setTheme(e.matches ? "dark" : "light");
     }
   });
   darkModeToggle?.addEventListener("click", () => {
     const newTheme = root.dataset.theme === "light" ? "dark" : "light";
-    root.dataset.theme = newTheme;
-    onThemeChange(newTheme);
+    setTheme(newTheme);
     localStorage.setItem("theme", newTheme);
   });
 
-  // Because the toggle is an achor element (for styling reasons), we must re-implement keyboard events
+  // Because the toggle is an anchor element (for styling reasons), we must re-implement keyboard events
   darkModeToggle?.addEventListener("keydown", (e) => {
     if (e.key === " " || e.key === "Enter") {
+      e.preventDefault(); // otherwise Space also scrolls the page
       darkModeToggle.click();
     }
   });

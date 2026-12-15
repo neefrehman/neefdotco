@@ -2,7 +2,7 @@
 import { shuffleAndBalanceRings } from "utils/shuffleAndBalanceRings";
 
 interface Props {
-  words: string[];
+  words: readonly string[];
   "aria-hidden"?: "true" | "false";
   "aria-label"?: string;
 }
@@ -47,21 +47,20 @@ const rings = shuffleAndBalanceRings(words);
     > div {
       --ring-index: calc(sibling-count() + 1 - sibling-index());
       --transition-delay: calc(100ms + 300ms * sibling-index());
-      --transition-top-duration: 1000ms;
-      --transition-top-easing: cubic-bezier(0, 0.9, 0.1, 1);
+      --translate-duration: 1000ms;
+      --translate-easing: cubic-bezier(0, 0.9, 0.1, 1);
       --hidden-top: 20vh;
-      --hidden-opacity: 0;
 
       transition:
         transform 1000ms ease 100ms,
         opacity 400ms ease var(--transition-delay),
-        translate var(--transition-top-duration) var(--transition-top-easing)
+        translate var(--translate-duration) var(--translate-easing)
         var(--transition-delay),
         rotate calc(700ms * var(--ring-index)) cubic-bezier(0, 0, 0.2, 1);
 
       @starting-style {
         translate: 0 var(--hidden-top);
-        opacity: var(--hidden-opacity);
+        opacity: 0;
       }
 
       > ul {
@@ -143,10 +142,10 @@ const rings = shuffleAndBalanceRings(words);
 
   :global(body[data-exiting="true"]) .system > div {
     translate: 0 var(--hidden-top);
-    opacity: var(--hidden-opacity);
+    opacity: 0;
     --transition-delay: calc(150ms * (sibling-index() - 1));
-    --transition-top-duration: 400ms;
-    --transition-top-easing: cubic-bezier(0.9, 0, 0.6, 1);
+    --translate-duration: 400ms;
+    --translate-easing: cubic-bezier(0.9, 0, 0.6, 1);
   }
 
   /* Once the gravity well has captured a cursor */
@@ -176,7 +175,7 @@ const rings = shuffleAndBalanceRings(words);
   if (!system) {
     throw new Error("WordOrbit requires a .system element");
   }
-  const systems = [system]
+  const systems = [system];
 
   const words = system.querySelectorAll("li");
   const arrangement = shuffleAndBalanceRings([...words].map((li) => li.textContent ?? "")).flat();
@@ -195,7 +194,6 @@ const rings = shuffleAndBalanceRings(words);
     systems.push(rearLayer);
   }
 
-  const rings = document.querySelectorAll<HTMLElement>(".system > div");
   // Reveal both layers together so @starting-style begins at the same time.
   const showSystems = () =>
     requestAnimationFrame(() =>
@@ -234,7 +232,7 @@ const rings = shuffleAndBalanceRings(words);
     }
     const DOE = DeviceOrientationEvent as unknown as iOSDeviceOrientationEvent;
 
-    const orbiters = document.querySelectorAll<HTMLElement>(".system li");
+    const rings = document.querySelectorAll<HTMLElement>(".system > div");
     const tiltOrbit = throttle((e: DeviceOrientationEvent) => {
       const tilt = window.innerHeight > window.innerWidth ? e.gamma : e.beta;
       rings.forEach((ring) => {
@@ -243,8 +241,8 @@ const rings = shuffleAndBalanceRings(words);
     }, 41); // ~24fps
 
     let ac: AbortController | undefined;
-    orbiters.forEach((object) => {
-      object.addEventListener("click", async () => {
+    document.querySelectorAll<HTMLElement>(".system li").forEach((item) => {
+      item.addEventListener("click", async () => {
         if (ac && !ac.signal.aborted) {
           ac.abort();
           rings.forEach((ring) => {

@@ -1,8 +1,0 @@
-[build]
-  base = "."
-  command = "turbo build --filter neef"
-  publish = "dist/"
-  ignore = "npx turbo-ignore --fallback=HEAD^"
-
-[build.environment]
-  NODE_VERSION = "24"

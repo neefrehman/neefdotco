@@ -8,7 +8,6 @@ import { mediaOnlyScript } from "./plugins/media-only-script.mjs";
 
 export default defineConfig({
   vite: { plugins: [mediaOnlyScript()] },
-  output: "static",
   site: "https://neef.co",
   devToolbar: { enabled: false },
   server: {
@@ -24,7 +23,7 @@ export default defineConfig({
   },
   adapter: cloudflare({ imageService: "compile" }),
   session: false,
-  prefetch: true,
+  prefetch: { prefetchAll: true }, // on hover; Astro never prefetches other origins
   integrations: [
     compress({
       Image: false,

@@ -1,3 +1,8 @@
+const MARKER_FILE = /media-only-script\.mjs["']/;
+const MARKER_MODULE = /[\\/]media-only-script\.mjs(\?|$)/;
+const MARKER_IMPORT =
+  /^import\s+(["'])[^"']*\/media-only-script\.mjs\1\s+with\s*\{\s*media:\s*(["'])(.+?)\2\s*\}\s*;?[ \t]*\n?/m;
+
 /**
  * Defers an Astro `<script>` until a media query matches. This is `client:media` for scripts.
  *
@@ -35,11 +40,6 @@
  *
  * @returns {import("vite").Plugin}
  */
-const MARKER_FILE = /media-only-script\.mjs["']/;
-const MARKER_MODULE = /[\\/]media-only-script\.mjs(\?|$)/;
-const MARKER_IMPORT =
-  /^import\s+(["'])[^"']*\/media-only-script\.mjs\1\s+with\s*\{\s*media:\s*(["'])(.+?)\2\s*\}\s*;?[ \t]*\n?/m;
-
 export const mediaOnlyScript = () => {
   const bodies = new Map(); // lazy chunk id -> script source
   const deferred = []; // what `generateBundle` verifies: { environment, scriptId, bodyId }
@@ -50,6 +50,8 @@ export const mediaOnlyScript = () => {
     configureServer(devServer) {
       server = devServer;
     },
+    // Not just `bodies.has(source)`: in dev the browser requests the body by a root-relative URL
+    // (`/src/…/X.astro.media-0.ts`), so resolve the `.astro` part to get back to the absolute id.
     async resolveId(source, importer, options) {
       const [, path, suffix] = source.match(/^(.*\.astro)(\.media-\d+\.ts)$/) ?? [];
       if (!path) return null;

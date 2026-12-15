@@ -4,13 +4,14 @@ import Header from "components/Header.astro";
 import "styles/globals.css";
 
 interface Props {
-  metaImageUrl?: string;
+  /** Path to the meta image, resolved against `site` */
+  metaImage?: string;
   title?: string;
   description?: string;
 }
 
 const {
-  metaImageUrl = "https://neef.co/images/meta-image.png",
+  metaImage = "/images/meta-image.png",
   title = "Neef Rehman — Creative Technologist",
   description = "Neef Rehman is a London-based Creative Technologist and Full-stack Engineer with a love for interaction design and product engineering.",
 } = Astro.props;
@@ -39,7 +40,7 @@ const {
     <meta property="og:url" content={Astro.url.href}>
     <meta property="og:title" content={title}>
     <meta property="og:description" content={description}>
-    <meta property="og:image" content={metaImageUrl}>
+    <meta property="og:image" content={new URL(metaImage, Astro.site).href}>
 
     <meta property="twitter:card" content="summary_large_image">
 
@@ -68,17 +69,19 @@ const {
   import type { Cursor } from "@repo/mouse";
 
   if (matchMedia("(pointer:fine)").matches) {
+    const cursor = document.querySelector<Cursor>("#user-cursor");
+    if (!cursor) throw new Error("Expected to see #user-cursor");
+
     document
       .querySelectorAll<HTMLAnchorElement>("a[data-triggers-nav-transition=true]")
       .forEach((link) => {
         link.addEventListener("click", (e) => {
           document.body.dataset.exiting = "true";
-          const cursor = document.querySelector<Cursor>("#user-cursor");
-          cursor?.setAttribute("size", "lg");
+          cursor.setAttribute("size", "lg");
           setTimeout(() => {
-            cursor?.setAttribute("visibility", "exiting");
+            cursor.setAttribute("visibility", "exiting");
             Promise.allSettled(
-              cursor?.shadowRoot
+              cursor.shadowRoot
                 ?.getAnimations()
                 .filter((a) => a instanceof CSSTransition)
                 .map((a) => a.finished) ?? [],

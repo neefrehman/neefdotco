@@ -30,115 +30,101 @@
 
   customElements.define("custom-cursor", Cursor);
 
-  const cursor = document.querySelector<Cursor>("custom-cursor");
-  if (!cursor) {
-    throw new Error("Expected to see custom-cursor");
+  const cursor = document.querySelector<Cursor>("#user-cursor");
+  const presenceContainer = document.querySelector(".cursor-presence-container");
+  if (!cursor || !presenceContainer) {
+    throw new Error("Expected to see #user-cursor and .cursor-presence-container");
   }
 
   const gravityWell = document.querySelector<HTMLDivElement>("[data-gravity-well]");
 
-  const handleCursorMoveWithGravityWell = ([mouseX, mouseY]: [number, number]) => {
+  const handleCursorMoveWithGravityWell = (mouse: [number, number]) => {
     if (!gravityWell) {
-      return;
+      return cursor.move(mouse);
     }
 
     const largestViewPortSize = Math.max(window.innerWidth, window.innerHeight);
     const strongPullThreshold = largestViewPortSize / 4;
     const weakPullThreshold = strongPullThreshold + 50;
 
-    const wellCenterX = gravityWell.offsetLeft + gravityWell.offsetWidth / 2;
-    const wellCenterY = gravityWell.offsetTop + gravityWell.offsetHeight / 2;
-
-    const distanceToWell = getDistance([wellCenterX, wellCenterY], [mouseX, mouseY]);
+    const well: [number, number] = [
+      gravityWell.offsetLeft + gravityWell.offsetWidth / 2,
+      gravityWell.offsetTop + gravityWell.offsetHeight / 2,
+    ];
+    const distanceToWell = getDistance(well, mouse);
 
     if (distanceToWell > weakPullThreshold || gravityWell.dataset.gravityWell !== "active") {
       if (cursor.size === "xxxl") cursor.size = "md";
-      cursor.move([mouseX, mouseY]);
+      cursor.move(mouse);
       return;
     }
 
-    if (distanceToWell > strongPullThreshold && cursor.size !== "xxxl") {
-      const [x, y] = lerpVector(
-        [mouseX, mouseY],
-        [wellCenterX, wellCenterY],
-        mapToRange(10 + weakPullThreshold - distanceToWell, 0, largestViewPortSize, 0, 2),
-      );
-      cursor.move([x, y]);
-      return;
+    // Once captured, the cursor stays captured until it leaves the weak pull threshold
+    const isCaptured = cursor.size === "xxxl" || distanceToWell <= strongPullThreshold;
+    if (isCaptured) {
+      cursor.size = "xxxl";
+      cursor.move(lerpVector(well, mouse, mapToRange(distanceToWell, 0, largestViewPortSize, 0, 0.33)));
+    } else {
+      const pull = mapToRange(10 + weakPullThreshold - distanceToWell, 0, largestViewPortSize, 0, 2);
+      cursor.move(lerpVector(mouse, well, pull));
     }
-
-    if (cursor.size !== "xxxl") cursor.size = "xxxl";
-    const [x, y] = lerpVector(
-      [wellCenterX, wellCenterY],
-      [mouseX, mouseY],
-      mapToRange(distanceToWell, 0, largestViewPortSize, 0, 0.33),
-    );
-    cursor.move([x, y]);
   };
 
-  cursor.registerEventHandlers({
-    onMove: gravityWell ? handleCursorMoveWithGravityWell : cursor.move,
-  });
+  cursor.registerEventHandlers({ onMove: handleCursorMoveWithGravityWell });
 
-  let activeSocket: WebSocket | undefined;
+  const getCursor = (id: string) => document.getElementById(id) as Cursor | null;
+
+  const getOrCreateCursorPresence = (id: string) => {
+    const existingCursor = getCursor(id);
+    if (existingCursor) {
+      return existingCursor; // In cases where the session is restored from the bfcache, the cursor may already exist
+    }
+    const newCursor = document.createElement("custom-cursor") as Cursor;
+    newCursor.id = id;
+    presenceContainer.append(newCursor);
+    return newCursor;
+  };
+
+  const removeCursor = (cursorToDelete: Cursor | null) => {
+    if (!cursorToDelete) {
+      return;
+    }
+    cursorToDelete.visibility = "hidden";
+    setTimeout(() => cursorToDelete.remove(), 500);
+  };
+
+  const NEIGHBOR_PULL_THRESHOLD = 70;
+  const NEIGHBOR_MIN_DISTANCE = 15;
+
   let reconnectTimeout: ReturnType<typeof setTimeout> | undefined;
-  let cursorAttractionFrame: number | undefined;
-  let activeCursorEventAbortController: AbortController | undefined;
-
-  const stopCursorTracking = () => {
-    activeCursorEventAbortController?.abort();
-    activeCursorEventAbortController = undefined;
-    if (cursorAttractionFrame !== undefined) cancelAnimationFrame(cursorAttractionFrame);
-    cursorAttractionFrame = undefined;
-  };
 
   const connectToPresenceSocket = () => {
-    const presenceContainer = document.querySelector(".cursor-presence-container");
-    if (!presenceContainer || (activeSocket && activeSocket.readyState < WebSocket.CLOSING)) {
-      return;
-    }
+    const connection = new AbortController();
+    const { signal } = connection;
 
     const page = window.location.pathname.replace("/", "") || "index";
     const socket = new WebSocket(`${PUBLIC_SOCKET_URL}/parties/main/${page}`);
-    activeSocket = socket;
+    signal.addEventListener("abort", () => socket.close());
+    window.addEventListener("pagehide", () => connection.abort(), { signal });
 
-    // Ignore late events from replaced sockets.
-    const forCurrentSocket = <A extends unknown[]>(
-      callback: (...args: A) => void,
-    ) => (...args: A) => {
-      if (activeSocket === socket) callback(...args);
+    const closeWithReconnectAttempts = () => {
+      connection.abort();
+      presenceContainer.querySelectorAll<Cursor>("custom-cursor").forEach(removeCursor);
+      reconnectTimeout = setTimeout(connectToPresenceSocket, 1000);
     };
 
-    const getCursor = (id: string) => document.getElementById(id) as Cursor | null;
+    socket.addEventListener("close", closeWithReconnectAttempts, { signal });
+    socket.addEventListener("error", closeWithReconnectAttempts, { signal });
 
-    const createCursorPresence = (id: string) => {
-      const existingCursor = getCursor(id);
-      if (existingCursor) {
-        return existingCursor; // In cases where the session is restored from the bfcache, the cursor may already exist
-      }
-      const newCursor = document.createElement("custom-cursor") as Cursor;
-      newCursor.id = id;
-      presenceContainer.append(newCursor);
-      return newCursor;
-    };
-
-    const removeCursor = (id: string) => {
-      const cursorToDelete = getCursor(id);
-      if (!cursorToDelete) {
-        return;
-      }
-      cursorToDelete.visibility = "hidden";
-      setTimeout(() => cursorToDelete?.remove(), 500);
-    };
-
-    const NEIGHBOR_PULL_THRESHOLD = 70;
-    const NEIGHBOR_MIN_DISTANCE = 15;
     let currentNeighbors: string[] = [];
 
     const requestCursorAttractionFrame = () => {
+      if (signal.aborted) {
+        return;
+      }
       let targetCursorSpeed: CursorState["speed"] = "regular";
       currentNeighbors.forEach((id) => {
-        const otherCursor = getCursor(id) ?? createCursorPresence(id);
+        const otherCursor = getOrCreateCursorPresence(id);
         const distance = getDistance(otherCursor.position, cursor.position);
         if (distance > NEIGHBOR_PULL_THRESHOLD || distance < NEIGHBOR_MIN_DISTANCE) {
           return;
@@ -150,92 +136,75 @@
         cursor.move(lerpVector(cursor.position, otherCursor.position, lerpStrength));
       });
       cursor.speed = targetCursorSpeed;
-      cursorAttractionFrame = requestAnimationFrame(requestCursorAttractionFrame);
+      requestAnimationFrame(requestCursorAttractionFrame);
     };
 
-    socket.addEventListener("message", forCurrentSocket((event: MessageEvent) => {
-      const [_, data] = tryCatch(() => parseServerEvent(event.data));
-      switch (data?.type) {
-        case "JOIN":
-          createCursorPresence(data.id);
-          break;
-        case "LEAVE":
-          removeCursor(data.id);
-          break;
-        case "NEIGHBORS":
-          currentNeighbors = data.neighbors;
-          break;
-        case "UPDATE": {
-          const { id, cursorState } = data;
-          const cursorToUpdate = getCursor(id) ?? createCursorPresence(id);
-          Object.assign(cursorToUpdate, cursorState);
-          break;
-        }
-      }
-    }));
-
-    socket.addEventListener("open", forCurrentSocket(() => {
-      clearTimeout(reconnectTimeout);
-      reconnectTimeout = undefined;
-      const eventAbortController = new AbortController();
-      activeCursorEventAbortController = eventAbortController;
-
-      const sendUpdate = (cursorState: CursorState) => {
-        socket.send(
-          serializeClientEvent({
-            type: "UPDATE",
-            cursorState,
-            scrollY: window.scrollY,
-          }),
-        );
-      };
-
-      cursor.addEventListener(
-        "statechange",
-        (e: CustomEventInit<CursorState>) => {
-          if (e.detail) {
-            // These properties are required for a cursor to be initially correct when added to another client
-            const requiredProps = { color: cursor.color, visibility: cursor.visibility };
-            sendUpdate({ ...e.detail, ...requiredProps });
+    socket.addEventListener(
+      "message",
+      (event) => {
+        const [_, data] = tryCatch(() => parseServerEvent(event.data));
+        switch (data?.type) {
+          case "JOIN":
+            getOrCreateCursorPresence(data.id);
+            break;
+          case "LEAVE":
+            removeCursor(getCursor(data.id));
+            break;
+          case "NEIGHBORS":
+            currentNeighbors = data.neighbors;
+            break;
+          case "UPDATE": {
+            const { id, cursorState } = data;
+            const cursorToUpdate = getOrCreateCursorPresence(id);
+            Object.assign(cursorToUpdate, cursorState);
+            break;
           }
-        },
-        { signal: eventAbortController.signal },
-      );
+        }
+      },
+      { signal },
+    );
 
-      document.addEventListener(
-        "scroll",
-        () => {
-          sendUpdate({ position: cursor.position });
-        },
-        { signal: eventAbortController.signal },
-      );
+    socket.addEventListener(
+      "open",
+      () => {
+        const sendUpdate = (cursorState: CursorState) => {
+          socket.send(
+            serializeClientEvent({
+              type: "UPDATE",
+              cursorState,
+              scrollY: window.scrollY,
+            }),
+          );
+        };
 
-      requestCursorAttractionFrame();
+        cursor.addEventListener(
+          "statechange",
+          (e: CustomEventInit<CursorState>) => {
+            if (e.detail) {
+              // These properties are required for a cursor to be initially correct when added to another client
+              const requiredProps = { color: cursor.color, visibility: cursor.visibility };
+              sendUpdate({ ...e.detail, ...requiredProps });
+            }
+          },
+          { signal },
+        );
 
-      const closeWithReconnectAttempts = forCurrentSocket(() => {
-        activeSocket = undefined;
-        stopCursorTracking();
-        presenceContainer.querySelectorAll("custom-cursor").forEach((el) => {
-          removeCursor(el.id);
-        });
-        reconnectTimeout = setTimeout(() => {
-          reconnectTimeout = undefined;
-          connectToPresenceSocket();
-        }, 1000);
-      });
+        document.addEventListener(
+          "scroll",
+          () => {
+            sendUpdate({ position: cursor.position });
+          },
+          { signal },
+        );
 
-      socket.addEventListener("close", closeWithReconnectAttempts, { once: true });
-      socket.addEventListener("error", closeWithReconnectAttempts, { once: true });
-    }));
+        requestCursorAttractionFrame();
+      },
+      { signal },
+    );
   };
 
-  window.addEventListener("pagehide", () => {
-    clearTimeout(reconnectTimeout);
-    reconnectTimeout = undefined;
-    stopCursorTracking();
-    activeSocket?.close();
-    activeSocket = undefined;
-  });
+  // A reconnect pending between connections, which no connection can cancel
+  window.addEventListener("pagehide", () => clearTimeout(reconnectTimeout));
 
   window.addEventListener("pageshow", (event) => {
     if (!event.persisted) {
