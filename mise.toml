@@ -5,4 +5,4 @@ node = "26.15.0"
 pnpm = "12.29.0"
 "npm:cf" = "1.1.0"
 turbo = "2.11.14"
-agent-browser = "0.45.0" # headless browser automation CLI for AI agents
+agent-browser = "0.45.1" # headless browser automation CLI for AI agents
